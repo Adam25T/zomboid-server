@@ -1,24 +1,27 @@
-version: '3.9'
-
 services:
   pzserver:
     image: ghcr.io/gameservermanagers/gameserver:pz
     container_name: zomboid
     restart: unless-stopped
-    network_mode: host   # PZ requires host networking for Steam
+    network_mode: host # Required on Linux for Steam queries and UDP game traffic
     stdin_open: true
     tty: true
+    stop_grace_period: 60s
 
-    # Persistent storage for server files and configs
+    # Persistent storage for LinuxGSM configs, server files, and Zomboid saves/settings
     volumes:
-      - /docker-volumes/project-zomboid/data:/data
+      - ${PZ_DATA_DIR:-/docker-volumes/project-zomboid/data}:/data
 
+    # LinuxGSM Docker container settings.
+    # Project Zomboid server settings (name, passwords, max players, spawn point, mods)
+    # are configured in <PZ_DATA_DIR>/Zomboid/Server/pzserver.ini
+    # and LinuxGSM settings in <PZ_DATA_DIR>/config-lgsm/pzserver/pzserver.cfg.
     environment:
-      PZ_SERVER_NAME: "Adam&Friends"
-      PZ_ADMIN_PASSWORD: "admin"
-      PZ_SERVER_PASSWORD: "Greg"
-      PZ_MAX_PLAYERS: "32"
-      LGSM_CURL_OPTIONS: "--connect-timeout 30 --max-time 300"
+      UID: "${PUID:-1000}"
+      GID: "${PGID:-1000}"
+      TZ: "${TZ:-America/New_York}"
+      UPDATE_CHECK: "${UPDATE_CHECK:-60}"
+      UPDATE_ON_START: "${UPDATE_ON_START:-true}"
 
     ulimits:
       nofile:
