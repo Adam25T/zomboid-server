@@ -1,10 +1,22 @@
-# Build 42 (42.23+) mod template — paste into Zomboid/Server/pzserver.ini.
-# Note: Build 41 mods are generally incompatible with Build 42.
-# Verify each mod on Steam Workshop before re-enabling.
-# In some Build 42 configs, Mods= entries require leading backslashes: Mods=\ModID1;\ModID2
-WorkshopItems=
-Mods=
-Map=Muldraugh, KY
+# Build 42 (42.23+) mod list — synced from Steam collection:
+# https://steamcommunity.com/sharedfiles/filedetails/?id=3864640483 (51 Workshop items incl. 2 Chuckleberry deps)
+#
+# BEFORE ENABLING ON THE SERVER:
+# 1. REQUIRED INI SETTING: Hot Brass (3610677934) requires DoLuaChecksum=false in pzserver.ini.
+# 2. SUB-MODS SELECTED (mutually exclusive):
+#    - Authentic Z (2335368829): Authentic Z - Current
+#    - Alcohol+ (3851705649): AlcoholPlus
+# 3. OPTIONAL ADDONS NOT ENABLED BELOW:
+#    - Hot Brass (3610677934): HBTacReload;HBAmmoCraft
+# 4. VERIFY IN MP / WATCH LOGS:
+#    - Ladders!? (2737665235) last updated 2025-01-23 (pre-42.20, may be broken on 42.23).
+#    - Project A-Life (3803984183) is heavy on CPU/RAM — watch tickrate with multiple players.
+#    - Some Build 42 configs require leading backslashes: Mods=\ModID1;\ModID2
+#    - Double-check exact Mod IDs from mod.info after SteamCMD downloads them.
+
+WorkshopItems=3171167894;3812497744;3780209563;3722064198;3077900375;2896041179;3740052292;2392676812;2335368829;2313387159;2544353492;2928660831;3862826384;2920899878;2503622437;2423906082;2710167561;2650547917;2737665235;3755993986;3786918614;3842199842;3851705649;3858874963;3722134990;3610677934;3803984183;3779327129;3808688990;3838731769;3791294616;2642541073;3631989559;2805630347;2942793445;2846036306;3647735736;2969343830;3330403100;3026723485;3041122351;2625625421;2991201484;2799152995;3726526329;2682411284;3330401526;2618213077;3110911330;3840495605;3829093936
+Mods=damnlib;damnlibGlass;Trucksmith;DanielsClothingLibrary;SWMG;ChuckleberryFinnAlertSystem;errorMagnifier;CompanionDogs;CompanionDogsLabrador;CompanionDogsMalinois;CompanionDogsGreatDane;CompanionCat;lgd_antibodies;Authentic Z - Current;BetterSortCC;P4HasBeenRead;MGRS_FMCCYAYFGLE;ReplaceBandageContinued;ReloadAllMagazines;SkillRecoveryJournal;BCGTools;MapLegendUI;manageContainers;Ladders;GasPumpIndicator;StowInHands;GrapplingRope;AlcoholPlus;BritasArmorPackB42released;GunsOfMarz;HBVCEFb42;ProjectALifeNPCs;92amgeneralM998;69charger;84merc;90pierceArrow;92nissanGTR;95impreza;93fordElgin;KI5trailers;67gt500;63Type2Van;isoContainers;69camaro;78amgeneralM35A2;78amgeneralM35A2extra;78amgeneralM49A2C;78amgeneralM50A3;78amgeneralM62;78lamboCountach;haloM12warthog;85clubMan;82oshkoshM911;87fordB700;RKCAbrams;RKCLAV25
+Map=AZSpawn;Muldraugh, KY
 
 # --- Previous Build 41 live server list (for reference only) ---
 # WorkshopItems=2392676812;2335368829;2313387159;2650547917;2460154811;2948824747;2694448564;2945221351;2928660831;2857548524;2667899942;2870742794;2423906082;2640569820;2845952197;2875848298;2804531012;2710167561;2734705913;2616986064;2544353492;2553809727;2920899878;2944344655;2687798127;2787291513
